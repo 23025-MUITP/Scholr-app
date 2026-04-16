@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholr — EdTech for Indian Schools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2D5BFF;
+    --primary-dark: #1F3FCC;
+    --primary-soft: #EEF2FF;
+    --primary-tint: #F5F7FF;
+    --green: #0EA968;
+    --green-soft: #E6F7EE;
+    --green-tint: #F2FBF6;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --rose: #E11D48;
+    --rose-soft: #FFE4E6;
+    --purple: #7C3AED;
+    --purple-soft: #F3EEFF;
+    --bg: #F6F5F0;
+    --card: #FFFFFF;
+    --border: #ECECE4;
+    --border-soft: #F4F3EE;
+    --text: #0E1726;
+    --text-2: #5C6478;
+    --text-3: #9AA0AF;
+    --text-4: #C5C9D2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .font-display { font-family: 'Fraunces', Georgia, serif; font-style: italic; letter-spacing: -0.01em; }
+
+  /* Page wrapper */
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 20px 60px;
+    background:
+      radial-gradient(ellipse 800px 400px at 20% 10%, rgba(45,91,255,0.06), transparent),
+      radial-gradient(ellipse 700px 400px at 90% 80%, rgba(14,169,104,0.05), transparent),
+      var(--bg);
+  }
+
+  /* Demo header */
+  .demo-header {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-block { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary) 0%, #4F75FF 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 800; font-size: 18px;
+    box-shadow: 0 4px 12px rgba(45,91,255,0.25);
+  }
+  .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand-tag { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+
+  .role-toggle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    display: flex;
+    gap: 2px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .role-toggle button {
+    border: none; background: transparent; cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    color: var(--text-2);
+    transition: all 0.2s;
+  }
+  .role-toggle button.active {
+    background: var(--text);
+    color: white;
+  }
+  .role-toggle button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Phone frame */
+  .phone {
+    width: 390px;
+    height: 820px;
+    background: #0a0a0a;
+    border-radius: 48px;
+    padding: 14px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .notch {
+    position: absolute;
+    top: 14px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 32px;
+    background: #0a0a0a;
+    border-radius: 0 0 18px 18px;
+    z-index: 100;
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .status-icons { display: flex; gap: 5px; align-items: center; }
+
+  /* Screen content */
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+
+  .screen-pad { padding: 4px 20px 100px; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 10px 8px 22px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .tab {
+    flex: 1;
+    background: none; border: none; cursor: pointer;
+    padding: 6px 4px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    color: var(--text-3);
+    font-family: inherit;
+    font-size: 11px; font-weight: 600;
+    transition: color 0.2s;
+  }
+  .tab.active { color: var(--primary); }
+  .tab svg { width: 22px; height: 22px; }
+
+  /* Onboarding */
+  .onboard {
+    flex: 1;
+    padding: 40px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle 400px at 50% 0%, rgba(45,91,255,0.08), transparent),
+      var(--bg);
+  }
+  .onboard-logo {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary) 0%, #4F75FF 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 800; font-size: 26px;
+    box-shadow: 0 8px 20px rgba(45,91,255,0.3);
+    margin-bottom: 28px;
+  }
+  .onboard-h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+  .onboard-h1 em { font-family: 'Fraunces', serif; font-weight: 500; font-style: italic; color: var(--primary); }
+  .onboard-sub { color: var(--text-2); margin-top: 12px; font-size: 15px; line-height: 1.5; max-width: 280px; }
+
+  .role-cards { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+  .role-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: inherit;
+  }
+  .role-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(45,91,255,0.2); }
+  .role-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .role-icon.blue { background: var(--primary-soft); color: var(--primary); }
+  .role-icon.green { background: var(--green-soft); color: var(--green); }
+  .role-card h3 { font-size: 16px; font-weight: 700; }
+  .role-card p { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+
+  .onboard-footer { margin-top: auto; text-align: center; color: var(--text-3); font-size: 12px; }
+
+  /* Header inside screens */
+  .screen-header {
+    padding: 8px 20px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .greeting-eyebrow { color: var(--text-2); font-size: 13px; font-weight: 500; }
+  .greeting-name { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+  .greeting-name em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; }
+
+  .icon-btn {
+    width: 38px; height: 38px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  .avatar-circle {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF8A5C, #E11D48);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    border: 2px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid var(--border-soft);
+  }
+  .card-row { display: flex; gap: 12px; }
+  .card-row > .card { flex: 1; }
+
+  /* Stat cards */
+  .stat-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid var(--border-soft);
+  }
+  .stat-label { color: var(--text-2); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-value { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; }
+  .stat-delta { font-size: 11px; font-weight: 600; margin-top: 2px; display: inline-flex; align-items: center; gap: 3px; }
+  .stat-delta.up { color: var(--green); }
+  .stat-delta.down { color: var(--rose); }
+
+  /* Section title */
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0 12px;
+    padding: 0 4px;
+  }
+  .section-title h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .section-title a { font-size: 12px; color: var(--primary); font-weight: 600; cursor: pointer; }
+
+  /* Quick action buttons (Fitts's law - large tap targets) */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .quick-action {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+  }
+  .quick-action:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .quick-action.primary {
+    background: var(--text);
+    border-color: var(--text);
+    color: white;
+  }
+  .quick-action .qa-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .quick-action.primary .qa-icon { background: rgba(255,255,255,0.15); color: white; }
+  .qa-label { font-size: 13px; font-weight: 700; }
+  .qa-sub { font-size: 11px; color: var(--text-2); margin-top: 1px; }
+  .quick-action.primary .qa-sub { color: rgba(255,255,255,0.65); }
+
+  /* Streak card */
+  .streak-card {
+    background: linear-gradient(135deg, #FF7A45 0%, #E11D48 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .streak-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 200px at 90% -20%, rgba(255,255,255,0.18), transparent);
+    pointer-events: none;
+  }
+  .streak-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .streak-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; }
+  .streak-num { font-size: 38px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; margin-top: 4px; }
+  .streak-num em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; font-size: 18px; opacity: 0.85; margin-left: 4px; }
+  .streak-help { font-size: 11px; margin-top: 8px; opacity: 0.85; max-width: 180px; line-height: 1.4; }
+  .streak-week { display: flex; gap: 5px; margin-top: 14px; }
+  .streak-day {
+    flex: 1;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+  }
+  .streak-day.done { background: rgba(255,255,255,0.95); color: #E11D48; }
+  .streak-day.today { background: white; color: #E11D48; box-shadow: 0 0 0 2px rgba(255,255,255,0.4); }
+
+  /* Subject badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge.blue { background: var(--primary-soft); color: var(--primary); }
+  .badge.green { background: var(--green-soft); color: var(--green); }
+  .badge.purple { background: var(--purple-soft); color: var(--purple); }
+  .badge.amber { background: var(--amber-soft); color: var(--amber); }
+  .badge.rose { background: var(--rose-soft); color: var(--rose); }
+  .badge.gray { background: #F1F1EC; color: var(--text-2); }
+
+  .pill { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .pill.gray { background: #F1F1EC; color: var(--text-2); }
+  .pill.rose { background: var(--rose-soft); color: var(--rose); }
+  .pill.blue { background: var(--primary-soft); color: var(--primary); }
+
+  /* Assignment card */
+  .assn-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 10px;
+  }
+  .assn-card:hover { border-color: var(--text-3); transform: translateY(-1px); }
+  .assn-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .assn-title { font-weight: 700; font-size: 14px; line-height: 1.3; }
+  .assn-meta { display: flex; align-items: center; gap: 10px; color: var(--text-2); font-size: 12px; margin-top: 4px; }
+  .assn-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-4); }
+
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #F1F1EC;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #4F75FF);
+    border-radius: 999px;
+    transition: width 0.5s;
+  }
+  .progress-fill.green { background: linear-gradient(90deg, var(--green), #2EBC85); }
+  .progress-text { font-size: 11px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+
+  /* Buttons */
+  .btn {
+    border: none; cursor: pointer; font-family: inherit;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--text); color: white; }
+  .btn-primary:hover { background: #1F2A3D; }
+  .btn-blue { background: var(--primary); color: white; }
+  .btn-blue:hover { background: var(--primary-dark); }
+  .btn-soft { background: var(--primary-soft); color: var(--primary); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-block { width: 100%; }
+  .btn-lg { padding: 14px 20px; font-size: 15px; }
+
+  /* Floating action button */
+  .fab {
+    position: absolute;
+    bottom: 96px;
+    right: 20px;
+    width: 56px; height: 56px;
+    border-radius: 18px;
+    background: var(--text);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 12px 30px -8px rgba(0,0,0,0.4);
+    z-index: 50;
+    border: none;
+  }
+
+  /* Filter chips */
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 0 20px 4px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .chip.active { background: var(--text); color: white; border-color: var(--text); }
+
+  /* Avatar stack */
+  .avatar-stack { display: flex; }
+  .avatar-stack .av {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-left: -6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 700; color: white;
+  }
+  .avatar-stack .av:first-child { margin-left: 0; }
+
+  /* Weak topic insight card */
+  .insight-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .insight-card:hover { border-color: var(--text-3); }
+  .insight-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .insight-topic { font-weight: 700; font-size: 14px; }
+  .insight-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .insight-cell-label { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .insight-cell-value { font-size: 13px; font-weight: 600; margin-top: 2px; }
+
+  .insight-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .insight-actions .btn { flex: 1; padding: 9px 10px; font-size: 12px; border-radius: 10px; }
+
+  /* Class summary */
+  .class-summary {
+    background: linear-gradient(135deg, #1A2236 0%, #0E1726 100%);
+    color: white;
+    border-radius: 22px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .class-summary::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,91,255,0.4), transparent 70%);
+    pointer-events: none;
+  }
+  .class-summary-eyebrow { font-size: 11px; opacity: 0.7; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .class-summary-name { font-size: 22px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+  .class-summary-name em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; }
+  .class-summary-stats { display: flex; gap: 18px; margin-top: 16px; position: relative; z-index: 1; }
+  .css-stat-num { font-size: 22px; font-weight: 700; }
+  .css-stat-label { font-size: 11px; opacity: 0.7; margin-top: 1px; }
+
+  /* Score chart */
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .chart-head { margin-bottom: 16px; }
+  .chart-title { font-size: 14px; font-weight: 700; }
+  .chart-sub { font-size: 11px; color: var(--text-2); margin-top: 3px; }
+
+  /* Modal / Sheet */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(14,23,38,0.4);
+    backdrop-filter: blur(2px);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .sheet {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg);
+    border-radius: 28px 28px 0 0;
+    z-index: 201;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    max-height: 90%;
+    display: flex; flex-direction: column;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-handle {
+    width: 38px; height: 4px;
+    background: var(--text-4);
+    border-radius: 999px;
+    margin: 10px auto 0;
+    flex-shrink: 0;
+  }
+  .sheet-content { padding: 16px 20px 30px; overflow-y: auto; flex: 1; }
+  .sheet-content::-webkit-scrollbar { display: none; }
+  .sheet-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .sheet-sub { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+  /* Forms */
+  .form-group { margin-top: 16px; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; display: block; }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--primary); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .file-drop {
+    border: 1.5px dashed var(--border);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--card);
+    color: var(--text-2);
+    font-size: 12px;
+  }
+  .file-drop:hover { border-color: var(--primary); color: var(--primary); }
+  .file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px; margin-top: 6px;
+  }
+  .file-chip svg { cursor: pointer; opacity: 0.6; }
+  .file-chip svg:hover { opacity: 1; }
+
+  /* Toast */
+  .toast {
+    position: absolute;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Submission row */
+  .sub-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .sub-row:last-child { border-bottom: none; }
+  .sub-name { font-size: 13px; font-weight: 600; }
+  .sub-meta { font-size: 11px; color: var(--text-2); margin-top: 1px; }
+  .sub-score { font-size: 14px; font-weight: 700; }
+
+  /* Profile */
+  .profile-hero {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 22px 20px;
+    text-align: center;
+    border: 1px solid var(--border-soft);
+  }
+  .profile-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, var(--primary), #4F75FF);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 800; font-size: 26px;
+  }
+  .profile-name { font-size: 18px; font-weight: 700; }
+  .profile-sub { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+  .menu-item {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+  .menu-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .menu-label { font-size: 14px; font-weight: 600; flex: 1; }
+
+  /* Detail pages */
+  .detail-header {
+    padding: 8px 20px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .back-btn {
+    width: 36px; height: 36px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-2);
+    font-size: 13px;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--text-3);
+    font-size: 11px;
+    max-width: 500px;
+  }
+
+  @media (max-width: 440px) {
+    .phone { width: 100%; max-width: 390px; }
+    .demo-header { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="demo-header">
+    <div class="brand-block">
+      <div class="brand-mark">S</div>
+      <div>
+        <div class="brand-name">Scholr</div>
+        <div class="brand-tag">EdTech for Indian schools — clickable prototype</div>
+      </div>
+    </div>
+    <div class="role-toggle">
+      <button id="roleOnboard" onclick="resetOnboard()">Onboarding</button>
+      <button id="roleTeacher" onclick="setRole('teacher')">Teacher</button>
+      <button id="roleStudent" onclick="setRole('student')">Student</button>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="phone-screen">
+      <div class="status-bar" id="statusBar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="none"><rect x="0" y="3" width="3" height="8" rx="0.5" fill="currentColor"/><rect x="4.5" y="2" width="3" height="9" rx="0.5" fill="currentColor"/><rect x="9" y="1" width="3" height="10" rx="0.5" fill="currentColor"/><rect x="13" y="0" width="3" height="11" rx="0.5" fill="currentColor"/></svg>
+          <svg width="14" height="11" viewBox="0 0 14 11" fill="none"><path d="M7 11C8.10457 11 9 10.1046 9 9C9 7.89543 8.10457 7 7 7C5.89543 7 5 7.89543 5 9C5 10.1046 5.89543 11 7 11Z" fill="currentColor"/><path d="M0.5 4.5C2.5 2.5 4.5 1.5 7 1.5C9.5 1.5 11.5 2.5 13.5 4.5L11.5 6.5C10 5 8.5 4.5 7 4.5C5.5 4.5 4 5 2.5 6.5L0.5 4.5Z" fill="currentColor"/></svg>
+          <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="18" height="10" rx="2.5" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="13" height="7" rx="1" fill="currentColor"/><rect x="19.5" y="3.5" width="1.5" height="4" rx="0.5" fill="currentColor" opacity="0.4"/></svg>
+        </div>
+      </div>
+      <div class="screen" id="screen"></div>
+      <div class="bottom-nav" id="bottomNav"></div>
+      <div class="sheet-backdrop" id="backdrop" onclick="closeSheet()"></div>
+      <div class="sheet" id="sheet"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Tap the <strong>Teacher</strong> or <strong>Student</strong> toggle above to switch roles instantly.
+    Try creating an assignment, opening the weak-topic drill-down, or submitting work.
+    Built around Fitts, Hick, Jakob, Miller, Zeigarnik, Serial Position, and Peak-End principles.
+  </div>
+</div>
+
+<script>
+// ============================================
+// STATE
+// ============================================
+const state = {
+  role: null,
+  tab: 'home',
+  view: 'onboarding',
+  selectedAssignmentId: null,
+  selectedTopicId: null,
+  filter: 'all',
+  attachedFiles: [],
+  submitFiles: [],
+  quizQuestions: [],
+  practice: null,
+};
+
+// ============================================
+// DATA
+// ============================================
+const teacher = {
+  name: 'Priya Sharma',
+  firstName: 'Priya',
+  className: 'Class IX-A',
+  school: 'Delhi Public School, R.K. Puram',
+  studentsCount: 38,
+  classAvg: 76,
+  classDelta: +4,
+  pendingReview: 12,
+  submissionsToday: 18,
+};
+
+const student = {
+  name: 'Aarav Verma',
+  firstName: 'Aarav',
+  className: 'Class IX-A',
+  school: 'Delhi Public School',
+  streak: 12,
+  bestStreak: 18,
+  weeklyAvg: 84,
+  weeklyDelta: +6,
+  completion: '7/8',
+  topStrength: 'Algebra',
+  topWeakness: 'Geometry',
+};
+
+const assignments = [
+  {
+    id: 1, title: 'Quadratic Equations Practice', subject: 'Mathematics', subjectColor: 'blue',
+    dueLabel: 'Due tomorrow', dueClass: 'amber', dueDate: '2026-04-17',
+    description: 'Solve problems 1–15 from Chapter 4 of NCERT. Show all steps clearly. Pay special attention to discriminant calculations.',
+    submitted: 24, total: 38, status: 'in-progress', studentStatus: 'pending', score: null,
+    files: ['Chapter4_Practice.pdf', 'Formula_Sheet.pdf'],
+  },
+  {
+    id: 2, title: 'Light & Reflection Worksheet', subject: 'Science', subjectColor: 'green',
+    dueLabel: 'Due in 3 days', dueClass: 'gray', dueDate: '2026-04-19',
+    description: 'Complete the worksheet on laws of reflection. Include diagrams.',
+    submitted: 12, total: 38, status: 'in-progress', studentStatus: 'pending', score: null,
+    files: ['Light_Worksheet.pdf'],
+  },
+  {
+    id: 3, title: 'Essay: Climate Change & India', subject: 'English', subjectColor: 'purple',
+    dueLabel: 'Submitted yesterday', dueClass: 'green', dueDate: '2026-04-15',
+    description: '500-word essay on India\'s response to climate change. Cite at least 2 sources.',
+    submitted: 38, total: 38, status: 'graded', studentStatus: 'graded', score: 87,
+    files: [],
+  },
+  {
+    id: 4, title: 'French Revolution: Causes & Effects', subject: 'History', subjectColor: 'amber',
+    dueLabel: 'Closed last week', dueClass: 'gray', dueDate: '2026-04-09',
+    description: 'Short notes on the political, social and economic causes.',
+    submitted: 35, total: 38, status: 'closed', studentStatus: 'graded', score: 76,
+    files: [],
+  },
+];
+
+const submissions = [
+  { name: 'Diya Patel', initial: 'D', color: '#7C3AED', status: 'submitted', time: '2h ago', score: 92 },
+  { name: 'Vihaan Mehta', initial: 'V', color: '#0EA968', status: 'submitted', time: '4h ago', score: 78 },
+  { name: 'Ananya Iyer', initial: 'A', color: '#E11D48', status: 'submitted', time: '5h ago', score: 88 },
+  { name: 'Ishaan Reddy', initial: 'I', color: '#2D5BFF', status: 'late', time: '1h ago', score: 64 },
+  { name: 'Saanvi Joshi', initial: 'S', color: '#D97706', status: 'submitted', time: '6h ago', score: 95 },
+  { name: 'Arjun Kumar', initial: 'A', color: '#0891B2', status: 'missing', time: null, score: null },
+  { name: 'Kavya Nair', initial: 'K', color: '#DB2777', status: 'missing', time: null, score: null },
+];
+
+const weakTopics = [
+  {
+    id: 1,
+    topic: 'Quadratic Equations',
+    subject: 'Mathematics',
+    subjectColor: 'blue',
+    struggling: 14,
+    avgScore: 52,
+    rootCause: 'Sign errors in factoring',
+    severity: 'high',
+    commonMistakes: [
+      'Wrong sign when expanding middle term (62%)',
+      'Skipping discriminant verification (45%)',
+      'Calculation slips in coefficient handling (38%)',
+    ],
+    avgTime: '4.2 min/q',
+    classAvg: '2.6 min/q',
+    accuracyTrend: [48, 52, 49, 52, 55, 52],
+    affectedStudents: ['Arjun Kumar', 'Kavya Nair', 'Rohan Singh', '+11 others'],
+  },
+  {
+    id: 2,
+    topic: 'Refraction of Light',
+    subject: 'Science',
+    subjectColor: 'green',
+    struggling: 9,
+    avgScore: 61,
+    rootCause: 'Confusion in Snell\'s law application',
+    severity: 'medium',
+    commonMistakes: [
+      'Mixing up incidence and refraction angles (58%)',
+      'Wrong refractive index ratio (40%)',
+      'Diagram errors in ray paths (32%)',
+    ],
+    avgTime: '3.8 min/q',
+    classAvg: '2.4 min/q',
+    accuracyTrend: [55, 58, 61, 59, 62, 61],
+    affectedStudents: ['Diya Patel', 'Saanvi Joshi', '+7 others'],
+  },
+  {
+    id: 3,
+    topic: 'Essay Structure',
+    subject: 'English',
+    subjectColor: 'purple',
+    struggling: 6,
+    avgScore: 68,
+    rootCause: 'Weak topic sentences in body paragraphs',
+    severity: 'low',
+    commonMistakes: [
+      'Body paragraphs lack a clear focus (52%)',
+      'Conclusion repeats introduction (40%)',
+    ],
+    avgTime: '—',
+    classAvg: '—',
+    accuracyTrend: [62, 65, 68, 66, 68, 68],
+    affectedStudents: ['Ishaan Reddy', 'Vihaan Mehta', '+4 others'],
+  },
+];
+
+const studentScoreTrend = [
+  { label: 'W1', score: 72, assignment: 'Polynomials Test' },
+  { label: 'W2', score: 78, assignment: 'Triangles Quiz' },
+  { label: 'W3', score: 75, assignment: 'Essay Submission' },
+  { label: 'W4', score: 84, assignment: 'Light Worksheet' },
+];
+
+const studentTopics = [
+  { name: 'Algebra', mastery: 88, type: 'strength' },
+  { name: 'Reading Comprehension', mastery: 85, type: 'strength' },
+  { name: 'Trigonometry', mastery: 72, type: 'medium' },
+  { name: 'Geometry', mastery: 58, type: 'weakness' },
+  { name: 'Optics', mastery: 64, type: 'weakness' },
+];
+
+// ============================================
+// ICONS (inline SVG)
+// ============================================
+const ico = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>',
+  homeFill: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5L2.5 11.5h2V21h6v-6h3v6h6v-9.5h2L12 2.5z"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>',
+  insight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="20" x2="21" y2="20"/><line x1="6" y1="20" x2="6" y2="13"/><line x1="11" y1="20" x2="11" y2="9"/><line x1="16" y1="20" x2="16" y2="15"/><line x1="21" y1="20" x2="21" y2="6"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  paperclip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  zap: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10"/></svg>',
+  trend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+};
+
+// ============================================
+// RENDER ROUTING
+// ============================================
+function render() {
+  document.getElementById('roleOnboard').classList.toggle('active', state.view === 'onboarding');
+  document.getElementById('roleTeacher').classList.toggle('active', state.view !== 'onboarding' && state.role === 'teacher');
+  document.getElementById('roleStudent').classList.toggle('active', state.view !== 'onboarding' && state.role === 'student');
+
+  const screen = document.getElementById('screen');
+  const nav = document.getElementById('bottomNav');
+
+  if (state.view === 'onboarding') {
+    screen.innerHTML = renderOnboarding();
+    nav.innerHTML = '';
+    nav.style.display = 'none';
+    return;
+  }
+
+  nav.style.display = 'flex';
+  nav.innerHTML = renderBottomNav();
+
+  if (state.view === 'detail') {
+    screen.innerHTML = renderAssignmentDetail();
+  } else if (state.role === 'teacher') {
+    screen.innerHTML = renderTeacherTab();
+  } else {
+    screen.innerHTML = renderStudentTab();
+  }
+}
+
+function renderBottomNav() {
+  const tabs = [
+    { id: 'home', label: 'Home', icon: ico.home, iconFill: ico.homeFill },
+    { id: 'assignments', label: 'Assignments', icon: ico.doc },
+    { id: 'insights', label: 'Insights', icon: ico.insight },
+    { id: 'profile', label: 'Profile', icon: ico.user },
+  ];
+  return tabs.map(t => `
+    <button class="tab ${state.tab === t.id && state.view !== 'detail' ? 'active' : ''}" onclick="setTab('${t.id}')">
+      ${t.id === 'home' && state.tab === 'home' && state.view !== 'detail' ? t.iconFill : t.icon}
+      <span>${t.label}</span>
+    </button>
+  `).join('');
+}
+
+// ============================================
+// ONBOARDING
+// ============================================
+function renderOnboarding() {
+  return `
+    <div class="onboard">
+      <div class="onboard-logo">S</div>
+      <h1 class="onboard-h1">Where homework <em>becomes</em><br>real learning.</h1>
+      <p class="onboard-sub">A simpler way to assign, submit, and improve — built for Indian classrooms.</p>
+
+      <div class="role-cards">
+        <button class="role-card" onclick="selectRole('teacher')">
+          <div class="role-icon blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div style="flex:1">
+            <h3>I'm a teacher</h3>
+            <p>Assign homework, track submissions, and act on insights.</p>
+          </div>
+          <div style="color:var(--text-3)">${ico.chevron}</div>
+        </button>
+
+        <button class="role-card" onclick="selectRole('student')">
+          <div class="role-icon green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <div style="flex:1">
+            <h3>I'm a student</h3>
+            <p>See what's due, submit work, and track your progress.</p>
+          </div>
+          <div style="color:var(--text-3)">${ico.chevron}</div>
+        </button>
+      </div>
+
+      <div class="onboard-footer">
+        Already have an account? <span style="color:var(--primary); font-weight:600;">Sign in</span>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================
+// TEACHER TABS
+// ============================================
+function renderTeacherTab() {
+  if (state.tab === 'home') return renderTeacherHome();
+  if (state.tab === 'assignments') return renderTeacherAssignments();
+  if (state.tab === 'insights') return renderTeacherInsights();
+  if (state.tab === 'profile') return renderProfile('teacher');
+}
+
+function renderTeacherHome() {
+  return `
+    <div class="screen-header">
+      <div>
+        <div class="greeting-eyebrow">Tuesday, 16 April</div>
+        <div class="greeting-name">Good morning, <em>${teacher.firstName}</em></div>
+      </div>
+      <button class="icon-btn" style="position:relative" onclick="openNotifications()">${ico.bell}<span style="position:absolute;top:8px;right:8px;width:7px;height:7px;background:var(--rose);border-radius:50%;border:2px solid white"></span></button>
+    </div>
+
+    <div class="screen-pad">
+      <div class="class-summary">
+        <div class="class-summary-eyebrow">Currently teaching</div>
+        <div class="class-summary-name">${teacher.className}</div>
+        <div class="class-summary-stats">
+          <div>
+            <div class="css-stat-num">${teacher.studentsCount}</div>
+            <div class="css-stat-label">Students</div>
+          </div>
+          <div>
+            <div class="css-stat-num">${teacher.classAvg}%</div>
+            <div class="css-stat-label">Class avg ${teacher.classDelta > 0 ? '↑'+teacher.classDelta : teacher.classDelta}</div>
+          </div>
+          <div>
+            <div class="css-stat-num">${teacher.pendingReview}</div>
+            <div class="css-stat-label">To review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h3>Quick actions</h3>
+      </div>
+      <div class="quick-actions">
+        <button class="quick-action primary" onclick="openCreateAssignment()">
+          <div class="qa-icon">${ico.plus}</div>
+          <div>
+            <div class="qa-label">Assign homework</div>
+            <div class="qa-sub">Takes 30 seconds</div>
+          </div>
+        </button>
+        <button class="quick-action" onclick="openQuizBuilder()">
+          <div class="qa-icon">${ico.zap}</div>
+          <div>
+            <div class="qa-label">Create quiz</div>
+            <div class="qa-sub">From scratch or topic</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="section-title">
+        <h3>Needs your attention</h3>
+        <a onclick="setTab('insights')">View all</a>
+      </div>
+
+      <div class="insight-card" onclick="openTopicDrill(1)" style="border-left: 3px solid var(--rose)">
+        <div class="insight-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px">
+              <span class="badge blue">Mathematics</span>
+              <span class="pill rose">High priority</span>
+            </div>
+            <div class="insight-topic">Quadratic Equations</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:22px; font-weight:700; letter-spacing:-0.02em">52%</div>
+            <div style="font-size:10px; color:var(--text-2)">avg score</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid var(--border-soft)">
+          <div style="display:flex; align-items:center; gap:8px">
+            <div class="avatar-stack">
+              <div class="av" style="background:#7C3AED">D</div>
+              <div class="av" style="background:#0891B2">A</div>
+              <div class="av" style="background:#DB2777">K</div>
+            </div>
+            <span style="font-size:12px; color:var(--text-2); font-weight:600">14 students struggling</span>
+          </div>
+          <div style="color:var(--primary); font-size:12px; font-weight:600; display:flex; align-items:center; gap:4px">Tap to act ${ico.chevron}</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h3>Recent assignments</h3>
+        <a onclick="setTab('assignments')">See all</a>
+      </div>
+      ${assignments.slice(0, 3).map(a => renderAssignmentCard(a, 'teacher')).join('')}
+    </div>
+  `;
+}
+
+function renderTeacherAssignments() {
+  const filtered = filterAssignments(assignments, 'teacher');
+  return `
+    <div class="screen-header">
+      <div>
+        <div class="greeting-eyebrow">All work</div>
+        <div class="greeting-name">Assignments</div>
+      </div>
+      <button class="icon-btn" onclick="openSearch()">${ico.search}</button>
+    </div>
+
+    <div class="chips">
+      ${['all','active','review','closed'].map(f => `
+        <button class="chip ${state.filter === f ? 'active' : ''}" onclick="setFilter('${f}')">
+          ${{all:'All', active:'Active', review:'To review', closed:'Closed'}[f]}
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="screen-pad" style="padding-top:14px">
+      ${filtered.length === 0 ? '<div class="empty">No assignments here yet.</div>' :
+        filtered.map(a => renderAssignmentCard(a, 'teacher')).join('')}
+    </div>
+
+    <button class="fab" onclick="openCreateAssignment()" aria-label="Create assignment">${ico.plus}</button>
+  `;
+}
+
+function renderTeacherInsights() {
+  return `
+    <div class="screen-header">
+      <div>
+        <div class="greeting-eyebrow">${teacher.className} · This week</div>
+        <div class="greeting-name">Class <em>insights</em></div>
+      </div>
+      <button class="icon-btn" onclick="openCalendar()">${ico.cal}</button>
+    </div>
+
+    <div class="screen-pad">
+      <div class="card-row" style="margin-bottom:10px">
+        <div class="stat-card">
+          <div class="stat-label">Class avg</div>
+          <div class="stat-value">76<span style="font-size:14px; color:var(--text-2)">%</span></div>
+          <div class="stat-delta up">↑ 4% vs last week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">On-time rate</div>
+          <div class="stat-value">82<span style="font-size:14px; color:var(--text-2)">%</span></div>
+          <div class="stat-delta up">↑ 7% vs last week</div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:10px">
+        <div class="chart-head">
+          <div class="chart-title">Score distribution</div>
+          <div class="chart-sub">38 students · last 7 days</div>
+        </div>
+        ${renderDistributionChart()}
+      </div>
+
+      <div class="section-title">
+        <h3>Weak topic analysis</h3>
+        <span style="font-size:11px; color:var(--text-3); font-weight:600">Tap any to drill in</span>
+      </div>
+      <div style="font-size:12px; color:var(--text-2); margin: 0 4px 12px; line-height:1.5">
+        Each topic shows <strong>what's wrong</strong>, <strong>why</strong>, and <strong>what to do next</strong>.
+      </div>
+      ${weakTopics.map(t => renderWeakTopicCard(t)).join('')}
+    </div>
+  `;
+}
+
+function renderWeakTopicCard(t) {
+  const sevPill = t.severity === 'high' ? '<span class="pill rose">High</span>' :
+                   t.severity === 'medium' ? '<span class="pill amber">Medium</span>' :
+                   '<span class="pill gray">Low</span>';
+  return `
+    <div class="insight-card" onclick="openTopicDrill(${t.id})">
+      <div class="insight-top">
+        <div>
+          <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px">
+            <span class="badge ${t.subjectColor}">${t.subject}</span>
+            ${sevPill}
+          </div>
+          <div class="insight-topic">${t.topic}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:22px; font-weight:700; letter-spacing:-0.02em; color: ${t.avgScore < 60 ? 'var(--rose)' : t.avgScore < 75 ? 'var(--amber)' : 'var(--green)'}">${t.avgScore}%</div>
+          <div style="font-size:10px; color:var(--text-2)">avg score</div>
+        </div>
+      </div>
+      <div class="insight-grid">
+        <div>
+          <div class="insight-cell-label">Students struggling</div>
+          <div class="insight-cell-value">${t.struggling} of 38</div>
+        </div>
+        <div>
+          <div class="insight-cell-label">Root cause</div>
+          <div class="insight-cell-value" style="font-size:12px; line-height:1.3">${t.rootCause}</div>
+        </div>
+      </div>
+      <div class="insight-actions">
+        <button class="btn btn-blue" onclick="event.stopPropagation(); showToast('Practice set assigned to 14 students')">${ico.zap} Assign practice</button>
+        <button class="btn btn-ghost" onclick="event.stopPropagation(); openTopicDrill(${t.id})">View details</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderDistributionChart() {
+  const data = [
+    { label: '0-40', count: 2, color: 'var(--rose)' },
+    { label: '40-60', count: 8, color: 'var(--amber)' },
+    { label: '60-80', count: 18, color: 'var(--primary)' },
+    { label: '80-100', count: 10, color: 'var(--green)' },
+  ];
+  const max = Math.max(...data.map(d => d.count));
+  return `
+    <div style="display:flex; align-items:flex-end; gap:14px; height:120px; padding-bottom:6px; border-bottom:1px solid var(--border-soft)">
+      ${data.map(d => `
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%">
+          <div style="font-size:11px; font-weight:700; color:${d.color}">${d.count}</div>
+          <div style="width:100%; flex:1; display:flex; align-items:flex-end">
+            <div style="width:100%; height:${(d.count/max)*100}%; background:${d.color}; border-radius:6px 6px 0 0; opacity:0.85"></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="display:flex; gap:14px; padding-top:6px">
+      ${data.map(d => `<div style="flex:1; text-align:center; font-size:10px; color:var(--text-2); font-weight:600">${d.label}%</div>`).join('')}
+    </div>
+  `;
+}
+
+// ============================================
+// STUDENT TABS
+// ============================================
+function renderStudentTab() {
+  if (state.tab === 'home') return renderStudentHome();
+  if (state.tab === 'assignments') return renderStudentAssignments();
+  if (state.tab === 'insights') return renderStudentInsights();
+  if (state.tab === 'profile') return renderProfile('student');
+}
+
+function renderStudentHome() {
+  const dueToday = assignments.filter(a => a.studentStatus === 'pending');
+  return `
+    <div class="screen-header">
+      <div>
+        <div class="greeting-eyebrow">Tuesday, 16 April</div>
+        <div class="greeting-name">Hey, <em>${student.firstName}</em></div>
+      </div>
+      <button class="icon-btn" style="position:relative" onclick="openNotifications()">${ico.bell}<span style="position:absolute;top:8px;right:8px;width:7px;height:7px;background:var(--rose);border-radius:50%;border:2px solid white"></span></button>
+    </div>
+
+    <div class="screen-pad">
+      <div class="streak-card">
+        <div class="streak-top">
+          <div>
+            <div class="streak-eyebrow">${ico.flame} Current streak</div>
+            <div class="streak-num">${student.streak} <em>days in a row</em></div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:11px; opacity:0.8">Best</div>
+            <div style="font-size:18px; font-weight:700">${student.bestStreak} days</div>
+          </div>
+        </div>
+        <div class="streak-help">Submit at least one assignment a day to keep your streak alive.</div>
+        <div class="streak-week">
+          ${['M','T','W','T','F','S','S'].map((d, i) => {
+            const status = i < 5 ? 'done' : i === 5 ? 'today' : '';
+            return `<div class="streak-day ${status}">${i < 5 ? '✓' : d}</div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h3>Due this week</h3>
+        <a onclick="setTab('assignments')">All work</a>
+      </div>
+      ${dueToday.length === 0 ?
+        '<div class="empty">All caught up! 🎉</div>' :
+        dueToday.map(a => renderAssignmentCard(a, 'student')).join('')}
+
+      <div class="section-title">
+        <h3>This week's pulse</h3>
+      </div>
+      <div class="card-row">
+        <div class="stat-card">
+          <div class="stat-label">Avg score</div>
+          <div class="stat-value">${student.weeklyAvg}<span style="font-size:14px; color:var(--text-2)">%</span></div>
+          <div class="stat-delta up">↑ ${student.weeklyDelta}% vs last week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">On-time</div>
+          <div class="stat-value">${student.completion.split('/')[0]}<span style="font-size:14px; color:var(--text-2)">/${student.completion.split('/')[1]}</span></div>
+          <div class="stat-delta up">${ico.check} Strong week</div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h3>Focus this week</h3>
+        <a onclick="setTab('insights')">View insights</a>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden">
+        <div style="padding:16px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--border-soft)">
+          <div style="width:40px; height:40px; border-radius:12px; background:var(--rose-soft); color:var(--rose); display:flex; align-items:center; justify-content:center">${ico.target}</div>
+          <div style="flex:1">
+            <div style="font-weight:700; font-size:13px">Geometry · Triangles</div>
+            <div style="font-size:11px; color:var(--text-2); margin-top:2px">Avg 58% · 5 quick questions</div>
+          </div>
+        </div>
+        <button class="btn btn-blue btn-block" style="border-radius:0; padding:14px" onclick="openPracticeFlow('Geometry · Triangles')">${ico.zap} Start 10-min practice</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderStudentAssignments() {
+  const filtered = filterAssignments(assignments, 'student');
+  return `
+    <div class="screen-header">
+      <div>
+        <div class="greeting-eyebrow">Your work</div>
+        <div class="greeting-name">Assignments</div>
+      </div>
+      <button class="icon-btn" onclick="openSearch()">${ico.search}</button>
+    </div>
+
+    <div class="chips">
+      ${['all','todo','submitted','graded'].map(f => `
+        <button class="chip ${state.filter === f ? 'active' : ''}" onclick="setFilter('${f}')">
+          ${{all:'All', todo:'To do', submitted:'Submitted', graded:'Graded'}[f]}
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="screen-pad" style="padding-top:14px">
+      ${filtered.length === 0 ? '<div class="empty">Nothing here right now.</div>' :
+        filtered.map(a => renderAssignmentCard(a, 'student')).join('')}
+    </div>
+  `;
+}
+
+function renderStudentInsights() {
+  return `
+    <div class="screen-header">
+      <div>
+        <div class="greeting-eyebrow">Personal · last 4 weeks</div>
+        <div class="greeting-name">Your <em>insights</em></div>
+      </div>
+      <button class="icon-btn" onclick="openCalendar()">${ico.cal}</button>
+    </div>
+
+    <div class="screen-pad">
+      <div class="card-row" style="margin-bottom:10px">
+        <div class="stat-card">
+          <div class="stat-label">Avg this week</div>
+          <div class="stat-value">${student.weeklyAvg}<span style="font-size:14px; color:var(--text-2)">%</span></div>
+          <div class="stat-delta up">↑ ${student.weeklyDelta}% vs last week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Class rank</div>
+          <div class="stat-value">8<span style="font-size:14px; color:var(--text-2)">/38</span></div>
+          <div class="stat-delta up">↑ 3 places</div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:14px">
+        <div class="chart-head">
+          <div class="chart-title">Score trend</div>
+          <div class="chart-sub">Your scores over the last 4 weeks · hover for details</div>
+        </div>
+        ${renderScoreTrend()}
+      </div>
+
+      <div class="section-title">
+        <h3>Topic mastery</h3>
+        <span style="font-size:11px; color:var(--text-3); font-weight:600">Updated today</span>
+      </div>
+      ${studentTopics.map(t => `
+        <div class="card" style="margin-bottom:8px; padding:14px 16px">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+            <div style="font-weight:600; font-size:13px">${t.name}</div>
+            <div style="display:flex; align-items:center; gap:8px">
+              <span style="font-weight:700; font-size:13px; color:${t.mastery >= 80 ? 'var(--green)' : t.mastery >= 65 ? 'var(--amber)' : 'var(--rose)'}">${t.mastery}%</span>
+              ${t.type === 'strength' ? '<span class="pill green">Strength</span>' :
+                t.type === 'weakness' ? '<span class="pill rose">Focus area</span>' : ''}
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill ${t.mastery >= 80 ? 'green' : ''}" style="width:${t.mastery}%; ${t.mastery < 65 ? 'background: linear-gradient(90deg, var(--rose), #FB7185)' : t.mastery < 80 ? 'background: linear-gradient(90deg, var(--amber), #FBBF24)' : ''}"></div>
+          </div>
+        </div>
+      `).join('')}
+
+      <div class="section-title">
+        <h3>Suggested for you</h3>
+      </div>
+      <div class="card" style="display:flex; align-items:center; gap:12px">
+        <div style="width:40px; height:40px; border-radius:12px; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0">${ico.zap}</div>
+        <div style="flex:1">
+          <div style="font-weight:700; font-size:13px">Geometry refresher</div>
+          <div style="font-size:11px; color:var(--text-2); margin-top:2px">5 questions · 10 min</div>
+        </div>
+        <button class="btn btn-blue" style="padding:9px 14px; font-size:12px" onclick="openPracticeFlow('Geometry refresher')">Start</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderScoreTrend() {
+  const data = studentScoreTrend;
+  const w = 310, h = 140, pad = 30;
+  const xStep = (w - pad * 2) / (data.length - 1);
+  const yScale = (h - pad * 1.5) / 100;
+  const points = data.map((d, i) => ({
+    x: pad + i * xStep,
+    y: h - pad/2 - d.score * yScale,
+    score: d.score,
+    label: d.label,
+    assignment: d.assignment,
+  }));
+  const path = points.map((p, i) => (i === 0 ? `M${p.x},${p.y}` : `L${p.x},${p.y}`)).join(' ');
+  const area = `${path} L${points[points.length-1].x},${h - pad/2} L${points[0].x},${h - pad/2} Z`;
+
+  // y-axis labels: 0, 50, 100
+  const yLabels = [0, 50, 100];
+
+  return `
+    <svg viewBox="0 0 ${w} ${h+20}" style="width:100%; height:auto; display:block">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2D5BFF" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#2D5BFF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <!-- Y axis grid + labels -->
+      ${yLabels.map(v => {
+        const y = h - pad/2 - v * yScale;
+        return `
+          <line x1="${pad}" y1="${y}" x2="${w-pad/2}" y2="${y}" stroke="#ECECE4" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="${pad - 8}" y="${y + 3}" font-size="9" fill="#9AA0AF" text-anchor="end" font-family="Plus Jakarta Sans">${v}</text>
+        `;
+      }).join('')}
+      <!-- Area -->
+      <path d="${area}" fill="url(#areaGrad)"/>
+      <!-- Line -->
+      <path d="${path}" fill="none" stroke="#2D5BFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Points -->
+      ${points.map((p, i) => `
+        <circle cx="${p.x}" cy="${p.y}" r="${i === points.length-1 ? 5 : 3.5}" fill="white" stroke="#2D5BFF" stroke-width="${i === points.length-1 ? 3 : 2}"/>
+      `).join('')}
+      <!-- X-axis labels -->
+      ${points.map(p => `<text x="${p.x}" y="${h + 12}" font-size="10" fill="#5C6478" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="600">${p.label}</text>`).join('')}
+      <!-- Latest tooltip -->
+      ${(() => {
+        const last = points[points.length-1];
+        return `
+          <g>
+            <rect x="${last.x - 38}" y="${last.y - 36}" width="76" height="26" rx="6" fill="#0E1726"/>
+            <text x="${last.x}" y="${last.y - 18}" font-size="10" fill="white" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700">${last.score}%</text>
+            <text x="${last.x}" y="${last.y - 28}" font-size="8" fill="#9AA0AF" text-anchor="middle" font-family="Plus Jakarta Sans">${last.assignment}</text>
+          </g>
+        `;
+      })()}
+    </svg>
+  `;
+}
+
+// ============================================
+// PROFILE
+// ============================================
+function renderProfile(role) {
+  const u = role === 'teacher' ? teacher : student;
+  const initial = u.firstName[0];
+  return `
+    <div class="screen-header">
+      <div>
+        <div class="greeting-eyebrow">Account</div>
+        <div class="greeting-name">Profile</div>
+      </div>
+      <button class="icon-btn" onclick="openProfileMenu('settings')">${ico.gear}</button>
+    </div>
+
+    <div class="screen-pad">
+      <div class="profile-hero">
+        <div class="profile-avatar">${initial}</div>
+        <div class="profile-name">${role === 'teacher' ? 'Ms. ' : ''}${u.name}</div>
+        <div class="profile-sub">${u.className || ''} · ${u.school}</div>
+        <div style="display:flex; gap:18px; justify-content:center; margin-top:18px; padding-top:18px; border-top:1px solid var(--border-soft)">
+          ${role === 'teacher' ? `
+            <div style="text-align:center"><div style="font-size:18px; font-weight:700">${teacher.studentsCount}</div><div style="font-size:11px; color:var(--text-2)">Students</div></div>
+            <div style="text-align:center"><div style="font-size:18px; font-weight:700">${assignments.length}</div><div style="font-size:11px; color:var(--text-2)">Assignments</div></div>
+            <div style="text-align:center"><div style="font-size:18px; font-weight:700">${teacher.classAvg}%</div><div style="font-size:11px; color:var(--text-2)">Class avg</div></div>
+          ` : `
+            <div style="text-align:center"><div style="font-size:18px; font-weight:700">${student.streak}</div><div style="font-size:11px; color:var(--text-2)">Day streak</div></div>
+            <div style="text-align:center"><div style="font-size:18px; font-weight:700">${student.weeklyAvg}%</div><div style="font-size:11px; color:var(--text-2)">Avg score</div></div>
+            <div style="text-align:center"><div style="font-size:18px; font-weight:700">42</div><div style="font-size:11px; color:var(--text-2)">Submitted</div></div>
+          `}
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <div class="menu-item" onclick="openProfileMenu('settings')">
+          <div class="menu-icon">${ico.gear}</div>
+          <div class="menu-label">Account settings</div>
+          <div style="color:var(--text-3)">${ico.chevron}</div>
+        </div>
+        <div class="menu-item" onclick="openProfileMenu('notifications')">
+          <div class="menu-icon">${ico.bell}</div>
+          <div class="menu-label">Notifications</div>
+          <div style="color:var(--text-3)">${ico.chevron}</div>
+        </div>
+        <div class="menu-item" onclick="openProfileMenu('privacy')">
+          <div class="menu-icon">${ico.lock}</div>
+          <div class="menu-label">Privacy & security</div>
+          <div style="color:var(--text-3)">${ico.chevron}</div>
+        </div>
+        <div class="menu-item" onclick="openProfileMenu('help')">
+          <div class="menu-icon">${ico.help}</div>
+          <div class="menu-label">Help & support</div>
+          <div style="color:var(--text-3)">${ico.chevron}</div>
+        </div>
+        <div class="menu-item" onclick="resetOnboard()">
+          <div class="menu-icon" style="background:var(--rose-soft); color:var(--rose)">${ico.logout}</div>
+          <div class="menu-label" style="color:var(--rose)">Sign out</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================
+// ASSIGNMENT CARD
+// ============================================
+function renderAssignmentCard(a, role) {
+  const pct = Math.round((a.submitted / a.total) * 100);
+  return `
+    <div class="assn-card" onclick="openAssignmentDetail(${a.id})">
+      <div class="assn-top">
+        <div style="flex:1; min-width:0">
+          <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px">
+            <span class="badge ${a.subjectColor}">${a.subject}</span>
+            <span class="pill ${a.dueClass}" style="font-size:10px">${a.dueLabel}</span>
+          </div>
+          <div class="assn-title">${a.title}</div>
+        </div>
+        ${role === 'student' && a.score !== null ?
+          `<div style="text-align:right"><div style="font-size:18px; font-weight:700; color:var(--green)">${a.score}<span style="font-size:11px; color:var(--text-2)">/100</span></div><div style="font-size:10px; color:var(--text-2)">Graded</div></div>` :
+          role === 'teacher' && a.status === 'graded' ?
+          `<span class="pill green">Graded</span>` :
+          role === 'teacher' && a.status === 'closed' ?
+          `<span class="pill gray">Closed</span>` :
+          role === 'teacher' && a.status === 'in-progress' ?
+          `<span class="pill blue">${a.submitted < a.total ? 'In progress' : 'Ready'}</span>` :
+          role === 'student' && a.studentStatus === 'pending' ?
+          `<span class="pill amber">To do</span>` :
+          ''
+        }
+      </div>
+      ${role === 'teacher' ? `
+        <div class="progress-row">
+          <div class="progress-bar">
+            <div class="progress-fill ${pct === 100 ? 'green' : ''}" style="width:${pct}%"></div>
+          </div>
+          <div class="progress-text">${a.submitted}/${a.total} submitted</div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ============================================
+// ASSIGNMENT DETAIL
+// ============================================
+function renderAssignmentDetail() {
+  const a = assignments.find(x => x.id === state.selectedAssignmentId);
+  if (!a) return '';
+  const pct = Math.round((a.submitted / a.total) * 100);
+  const isTeacher = state.role === 'teacher';
+
+  return `
+    <div class="detail-header">
+      <button class="back-btn" onclick="goBack()">${ico.back}</button>
+      <div style="flex:1">
+        <div class="greeting-eyebrow">${a.subject}</div>
+        <div style="font-size:18px; font-weight:700; letter-spacing:-0.01em; line-height:1.2">${a.title}</div>
+      </div>
+    </div>
+
+    <div class="screen-pad">
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:14px">
+        <span class="badge ${a.subjectColor}">${a.subject}</span>
+        <span class="pill ${a.dueClass}">${a.dueLabel}</span>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="stat-label">Instructions</div>
+        <div style="font-size:13px; line-height:1.55; color:var(--text); margin-top:6px">${a.description}</div>
+        ${a.files.length > 0 ? `
+          <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-soft)">
+            <div class="stat-label" style="margin-bottom:6px">Attached files</div>
+            ${a.files.map(f => `
+              <div style="display:flex; align-items:center; gap:10px; padding:10px; background:var(--primary-tint); border-radius:10px; margin-top:6px; cursor:pointer" onclick="openPdfPreview('${f}')">
+                <div style="width:32px; height:32px; border-radius:8px; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center">${ico.doc}</div>
+                <div style="flex:1; font-size:12px; font-weight:600">${f}</div>
+                <div style="font-size:11px; color:var(--primary); font-weight:600">Open</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+
+      ${isTeacher ? `
+        <div class="card-row" style="margin-bottom:14px">
+          <div class="stat-card">
+            <div class="stat-label">Submitted</div>
+            <div class="stat-value">${a.submitted}<span style="font-size:14px; color:var(--text-2)">/${a.total}</span></div>
+            <div class="progress-bar" style="margin-top:8px"><div class="progress-fill ${pct === 100 ? 'green' : ''}" style="width:${pct}%"></div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg score</div>
+            <div class="stat-value">${a.status === 'graded' ? '83' : '—'}<span style="font-size:14px; color:var(--text-2)">${a.status === 'graded' ? '%' : ''}</span></div>
+            <div style="font-size:11px; color:var(--text-2); margin-top:4px">${a.status === 'graded' ? 'On-time: 86%' : 'Pending grading'}</div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h3>Submissions</h3>
+          <a>Sort by</a>
+        </div>
+        <div class="card" style="padding:0 16px">
+          ${submissions.map(s => `
+            <div class="sub-row">
+              <div class="avatar-circle" style="background:${s.color}">${s.initial}</div>
+              <div style="flex:1">
+                <div class="sub-name">${s.name}</div>
+                <div class="sub-meta">${s.status === 'submitted' ? 'Submitted ' + s.time : s.status === 'late' ? 'Late · ' + s.time : 'Not submitted'}</div>
+              </div>
+              ${s.score !== null ?
+                `<div class="sub-score" style="color:${s.score >= 80 ? 'var(--green)' : s.score >= 60 ? 'var(--amber)' : 'var(--rose)'}">${s.score}</div>` :
+                `<span class="pill rose">Missing</span>`}
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex; align-items:center; justify-content:space-between">
+            <div>
+              <div class="stat-label">Your status</div>
+              <div style="font-size:16px; font-weight:700; margin-top:4px">${a.studentStatus === 'graded' ? 'Graded' : 'Not started'}</div>
+            </div>
+            ${a.score !== null ? `<div style="font-size:32px; font-weight:800; color:var(--green); letter-spacing:-0.02em">${a.score}<span style="font-size:14px; color:var(--text-2)">/100</span></div>` : ''}
+          </div>
+        </div>
+        ${a.studentStatus === 'pending' ? `
+          <button class="btn btn-blue btn-block btn-lg" onclick="showSubmitFlow(${a.id})">${ico.upload} Submit work</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:8px">Save draft</button>
+        ` : `
+          <button class="btn btn-ghost btn-block">${ico.doc} View your submission</button>
+        `}
+      `}
+    </div>
+  `;
+}
+
+// ============================================
+// CREATE ASSIGNMENT SHEET
+// ============================================
+function openCreateAssignment() {
+  state.attachedFiles = [];
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <div>
+          <div class="sheet-title">New assignment</div>
+          <div class="sheet-sub">For ${teacher.className} · ${teacher.studentsCount} students</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input class="form-input" placeholder="e.g. Polynomials Practice Set" id="newTitle">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <select class="form-input" id="newSubject">
+          <option>Mathematics</option><option>Science</option><option>English</option>
+          <option>Social Science</option><option>Hindi</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-top:0">
+          <label class="form-label">Due date</label>
+          <input class="form-input" type="date" value="2026-04-20">
+        </div>
+        <div class="form-group" style="margin-top:0">
+          <label class="form-label">Time</label>
+          <input class="form-input" type="time" value="23:59">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Instructions</label>
+        <textarea class="form-textarea" placeholder="What should students do?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Attach files</label>
+        <div class="file-drop" onclick="addMockFile()">
+          ${ico.paperclip} <span style="margin-left:6px">Tap to attach PDFs, images, or docs</span>
+        </div>
+        <div id="fileList"></div>
+      </div>
+
+      <div class="form-group" style="display:flex; gap:8px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Cancel</button>
+        <button class="btn btn-primary" style="flex:2" onclick="createAssignment()">${ico.check} Create assignment</button>
+      </div>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+function addMockFile() {
+  const names = ['Practice_Set.pdf', 'Reference_Sheet.pdf', 'Examples.pdf', 'Worksheet.docx'];
+  const next = names[state.attachedFiles.length % names.length];
+  state.attachedFiles.push(next);
+  document.getElementById('fileList').innerHTML = state.attachedFiles.map((f, i) => `
+    <span class="file-chip">${ico.doc} ${f} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" onclick="removeFile(${i})"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+  `).join('');
+}
+
+function removeFile(i) {
+  state.attachedFiles.splice(i, 1);
+  document.getElementById('fileList').innerHTML = state.attachedFiles.map((f, idx) => `
+    <span class="file-chip">${ico.doc} ${f} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" onclick="removeFile(${idx})"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+  `).join('');
+}
+
+function createAssignment() {
+  closeSheet();
+  setTimeout(() => showSuccessSheet('Assignment created', `Sent to all ${teacher.studentsCount} students in ${teacher.className}.`), 200);
+}
+
+// ============================================
+// SUBMIT FLOW (Student) — real file attachment
+// ============================================
+function showSubmitFlow(id) {
+  state.submitFiles = [];
+  renderSubmitFlow(id);
+}
+
+function renderSubmitFlow(id) {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <div>
+          <div class="sheet-title">Submit your work</div>
+          <div class="sheet-sub">Attach files, add a note, then submit.</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Attached files ${state.submitFiles.length > 0 ? '· ' + state.submitFiles.length : ''}</label>
+        <div class="file-drop" onclick="addSubmitFile(${id})">
+          ${ico.upload} <span style="margin-left:6px">Tap to attach a photo, PDF, or doc</span>
+        </div>
+        <div id="submitFileList" style="margin-top:6px">
+          ${state.submitFiles.map((f, i) => `
+            <span class="file-chip">${ico.doc} ${f} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" onclick="removeSubmitFile(${i}, ${id})"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Add a note (optional)</label>
+        <textarea class="form-textarea" placeholder="Anything your teacher should know?"></textarea>
+      </div>
+
+      <div class="form-group" style="display:flex; gap:8px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Cancel</button>
+        <button class="btn btn-blue" style="flex:2; ${state.submitFiles.length === 0 ? 'opacity:0.5; pointer-events:none' : ''}" onclick="submitWork(${id})">${ico.upload} Submit work</button>
+      </div>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+function addSubmitFile(id) {
+  const names = ['My_Solution.pdf', 'Working_Photo.jpg', 'Notes.docx', 'Final_Answer.pdf'];
+  state.submitFiles.push(names[state.submitFiles.length % names.length]);
+  renderSubmitFlow(id);
+}
+
+function removeSubmitFile(i, id) {
+  state.submitFiles.splice(i, 1);
+  renderSubmitFlow(id);
+}
+
+function submitWork(id) {
+  closeSheet();
+  setTimeout(() => showSuccessSheet('Submitted! 🎉', 'Great work — your streak is now 13 days. Your teacher will grade this soon.'), 200);
+}
+
+function showSuccessSheet(title, msg) {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content" style="text-align:center; padding-top:40px">
+      <div style="width:72px; height:72px; border-radius:50%; background:var(--green-soft); color:var(--green); display:flex; align-items:center; justify-content:center; margin:0 auto 20px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div style="font-size:22px; font-weight:700; letter-spacing:-0.02em">${title}</div>
+      <div style="font-size:14px; color:var(--text-2); margin-top:8px; max-width:280px; margin-left:auto; margin-right:auto; line-height:1.5">${msg}</div>
+      <button class="btn btn-primary btn-block btn-lg" style="margin-top:28px" onclick="closeSheet(); goBack();">Done</button>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+// ============================================
+// TOPIC DRILL-DOWN (Teacher) — Progressive Disclosure
+// ============================================
+function openTopicDrill(id) {
+  const t = weakTopics.find(x => x.id === id);
+  if (!t) return;
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+        <div style="flex:1">
+          <div style="display:flex; gap:6px; margin-bottom:8px">
+            <span class="badge ${t.subjectColor}">${t.subject}</span>
+            <span class="pill ${t.severity === 'high' ? 'rose' : t.severity === 'medium' ? 'amber' : 'gray'}">${t.severity[0].toUpperCase() + t.severity.slice(1)} priority</span>
+          </div>
+          <div class="sheet-title">${t.topic}</div>
+          <div class="sheet-sub">${t.struggling} students struggling · root cause: ${t.rootCause}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+
+      <div class="card-row" style="margin-top:16px">
+        <div class="stat-card">
+          <div class="stat-label">Avg score</div>
+          <div class="stat-value" style="color:${t.avgScore < 60 ? 'var(--rose)' : 'var(--amber)'}">${t.avgScore}<span style="font-size:14px; color:var(--text-2)">%</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg time/q</div>
+          <div class="stat-value">${t.avgTime}</div>
+          <div style="font-size:11px; color:var(--text-2); margin-top:2px">Class avg ${t.classAvg}</div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin:18px 0 8px">
+        <h3>Top mistakes</h3>
+      </div>
+      <div class="card">
+        ${t.commonMistakes.map((m, i) => `
+          <div style="display:flex; align-items:flex-start; gap:10px; padding:8px 0; ${i < t.commonMistakes.length - 1 ? 'border-bottom:1px solid var(--border-soft)' : ''}">
+            <div style="width:22px; height:22px; border-radius:50%; background:var(--rose-soft); color:var(--rose); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0">${i+1}</div>
+            <div style="font-size:13px; line-height:1.5">${m}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section-title" style="margin:18px 0 8px">
+        <h3>Accuracy trend</h3>
+      </div>
+      <div class="card" style="padding:14px 16px">
+        <svg viewBox="0 0 280 80" style="width:100%; height:auto">
+          <polyline points="${t.accuracyTrend.map((v, i) => `${20 + i * 50},${80 - (v * 0.7)}`).join(' ')}" fill="none" stroke="${t.avgScore < 60 ? '#E11D48' : '#D97706'}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${t.accuracyTrend.map((v, i) => `<circle cx="${20 + i * 50}" cy="${80 - (v * 0.7)}" r="3" fill="white" stroke="${t.avgScore < 60 ? '#E11D48' : '#D97706'}" stroke-width="2"/>`).join('')}
+          ${['W1','W2','W3','W4','W5','W6'].map((l, i) => `<text x="${20 + i * 50}" y="78" font-size="9" fill="#9AA0AF" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="600">${l}</text>`).join('')}
+        </svg>
+      </div>
+
+      <div class="section-title" style="margin:18px 0 8px">
+        <h3>Affected students</h3>
+      </div>
+      <div class="card">
+        ${t.affectedStudents.map(s => `<div style="font-size:13px; padding:6px 0; ${s.includes('+') ? 'color:var(--text-2); font-weight:600' : ''}">${s}</div>`).join('')}
+      </div>
+
+      <div style="display:flex; gap:8px; margin-top:20px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Close</button>
+        <button class="btn btn-blue" style="flex:2" onclick="closeSheet(); setTimeout(() => showSuccessSheet('Practice assigned', 'Sent to ${t.struggling} students who struggled with ${t.topic}.'), 200);">${ico.zap} Assign practice</button>
+      </div>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+// ============================================
+// HELPERS
+// ============================================
+function filterAssignments(list, role) {
+  const f = state.filter;
+  if (f === 'all') return list;
+  if (role === 'teacher') {
+    if (f === 'active') return list.filter(a => a.status === 'in-progress');
+    if (f === 'review') return list.filter(a => a.status === 'in-progress' && a.submitted > 0);
+    if (f === 'closed') return list.filter(a => a.status === 'closed' || a.status === 'graded');
+  } else {
+    if (f === 'todo') return list.filter(a => a.studentStatus === 'pending');
+    if (f === 'submitted') return list.filter(a => a.studentStatus === 'submitted');
+    if (f === 'graded') return list.filter(a => a.studentStatus === 'graded');
+  }
+  return list;
+}
+
+function setRole(r) {
+  state.role = r;
+  state.view = 'main';
+  state.tab = 'home';
+  state.filter = 'all';
+  render();
+}
+
+function selectRole(r) {
+  state.role = r;
+  state.view = 'main';
+  state.tab = 'home';
+  render();
+  setTimeout(() => showToast(r === 'teacher' ? 'Welcome, Ms. Sharma' : 'Welcome, Aarav'), 100);
+}
+
+function setTab(t) {
+  state.tab = t;
+  state.filter = 'all';
+  state.view = 'main';
+  render();
+  document.getElementById('screen').scrollTop = 0;
+}
+
+function setFilter(f) {
+  state.filter = f;
+  render();
+}
+
+function openAssignmentDetail(id) {
+  state.selectedAssignmentId = id;
+  state.view = 'detail';
+  render();
+  document.getElementById('screen').scrollTop = 0;
+}
+
+function goBack() {
+  state.view = 'main';
+  render();
+}
+
+function resetOnboard() {
+  state.role = null;
+  state.view = 'onboarding';
+  state.tab = 'home';
+  closeSheet();
+  render();
+}
+
+function closeSheet() {
+  document.getElementById('sheet').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `${ico.check} ${msg}`;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ============================================
+// QUIZ BUILDER (Teacher)
+// ============================================
+function openQuizBuilder() {
+  state.quizQuestions = [{ q: '', options: ['', '', '', ''], correct: 0 }];
+  renderQuizBuilder();
+}
+
+function renderQuizBuilder() {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <div>
+          <div class="sheet-title">Create quiz</div>
+          <div class="sheet-sub">${state.quizQuestions.length} question${state.quizQuestions.length > 1 ? 's' : ''} · ${teacher.className}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Quiz title</label>
+        <input class="form-input" placeholder="e.g. Quadratics quick check">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-top:0">
+          <label class="form-label">Subject</label>
+          <select class="form-input">
+            <option>Mathematics</option><option>Science</option><option>English</option>
+            <option>Social Science</option><option>Hindi</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-top:0">
+          <label class="form-label">Time limit</label>
+          <select class="form-input">
+            <option>10 min</option><option>15 min</option><option>30 min</option><option>No limit</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin:18px 0 8px"><h3>Questions</h3></div>
+      ${state.quizQuestions.map((q, i) => renderQuizQuestion(q, i)).join('')}
+
+      <button class="btn btn-ghost btn-block" onclick="addQuizQuestion()" style="margin-top:6px; border-style:dashed">
+        ${ico.plus} Add question
+      </button>
+
+      <div class="form-group" style="display:flex; gap:8px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Cancel</button>
+        <button class="btn btn-primary" style="flex:2" onclick="createQuiz()">${ico.check} Publish quiz</button>
+      </div>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+function renderQuizQuestion(q, i) {
+  return `
+    <div class="card" style="margin-bottom:10px; padding:14px 16px">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+        <div style="font-size:11px; color:var(--text-3); font-weight:700; text-transform:uppercase; letter-spacing:0.04em">Question ${i+1}</div>
+        ${state.quizQuestions.length > 1 ? `<button class="icon-btn" style="width:28px;height:28px" onclick="removeQuizQuestion(${i})">${ico.x}</button>` : ''}
+      </div>
+      <input class="form-input" placeholder="Type your question..." style="margin-bottom:10px" value="${q.q}" oninput="state.quizQuestions[${i}].q = this.value">
+      ${q.options.map((opt, j) => `
+        <div style="display:flex; align-items:center; gap:8px; margin-top:6px">
+          <button onclick="setQuizCorrect(${i}, ${j})" style="width:24px; height:24px; border-radius:50%; border:2px solid ${q.correct === j ? 'var(--green)' : 'var(--border)'}; background:${q.correct === j ? 'var(--green)' : 'transparent'}; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0">
+            ${q.correct === j ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+          </button>
+          <input class="form-input" placeholder="Option ${String.fromCharCode(65+j)}" style="padding:8px 12px; font-size:13px" value="${opt}" oninput="state.quizQuestions[${i}].options[${j}] = this.value">
+        </div>
+      `).join('')}
+      <div style="font-size:11px; color:var(--text-3); margin-top:8px">Tap the circle to mark the correct answer</div>
+    </div>
+  `;
+}
+
+function addQuizQuestion() {
+  state.quizQuestions.push({ q: '', options: ['', '', '', ''], correct: 0 });
+  renderQuizBuilder();
+}
+
+function removeQuizQuestion(i) {
+  state.quizQuestions.splice(i, 1);
+  renderQuizBuilder();
+}
+
+function setQuizCorrect(i, j) {
+  state.quizQuestions[i].correct = j;
+  renderQuizBuilder();
+}
+
+function createQuiz() {
+  const count = state.quizQuestions.length;
+  closeSheet();
+  setTimeout(() => showSuccessSheet('Quiz published! 🎉', `${count} question${count > 1 ? 's' : ''} sent to all ${teacher.studentsCount} students. Results will appear in Insights.`), 200);
+}
+
+// ============================================
+// PDF PREVIEW
+// ============================================
+function openPdfPreview(filename) {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  const pageCount = filename.includes('Formula') ? 1 : filename.includes('Worksheet') ? 2 : 3;
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content" style="padding:0">
+      <div style="padding:16px 20px; border-bottom:1px solid var(--border-soft); display:flex; justify-content:space-between; align-items:center; background:var(--card)">
+        <div>
+          <div class="sheet-title" style="font-size:15px">${filename}</div>
+          <div class="sheet-sub" style="margin-top:2px">${pageCount} page${pageCount > 1 ? 's' : ''} · 248 KB</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+      <div style="background:#E8E6DD; padding:18px; max-height:440px; overflow-y:auto">
+        ${Array.from({length: pageCount}, (_, idx) => idx + 1).map(p => `
+          <div style="background:white; max-width:260px; margin:0 auto 14px; aspect-ratio:1/1.4; border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,0.1); padding:22px; font-size:9px; color:#333; line-height:1.55">
+            <div style="text-align:center; font-weight:700; font-size:11px; margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid #ddd">${filename.replace('.pdf','').replace(/_/g,' ')}</div>
+            ${p === 1 ? `
+              <div style="font-weight:700; margin-bottom:8px; font-size:10px">Quadratic Equations Practice</div>
+              <div style="margin-bottom:5px">1. Solve: x² − 5x + 6 = 0</div>
+              <div style="margin-bottom:5px">2. Find roots: 2x² + 7x − 4 = 0</div>
+              <div style="margin-bottom:5px">3. Discriminant of x² + 4x + 4</div>
+              <div style="margin-bottom:5px">4. Factor: x² − 9</div>
+              <div style="margin-bottom:5px">5. Sum of roots: 3x² − 6x + 2 = 0</div>
+            ` : p === 2 ? `
+              <div style="margin-bottom:5px">6. If α + β = 5, αβ = 6, find equation</div>
+              <div style="margin-bottom:5px">7. Solve: (x−2)(x+3) = 0</div>
+              <div style="margin-bottom:5px">8. Nature of roots: x² + x + 1</div>
+              <div style="margin-bottom:5px">9. Quadratic formula derivation</div>
+              <div style="margin-bottom:5px">10. Word problem: Garden area</div>
+            ` : `
+              <div style="margin-bottom:5px">11–15. Application problems</div>
+              <div style="margin-top:14px; padding-top:8px; border-top:1px solid #ddd; font-style:italic; color:#666; font-size:8px">Show all steps clearly. Submit by tomorrow 11:59 PM.</div>
+            `}
+            <div style="text-align:right; margin-top:14px; font-size:8px; color:#999">Page ${p} of ${pageCount}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div style="padding:14px 20px; border-top:1px solid var(--border-soft); display:flex; gap:8px; background:var(--card)">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Close</button>
+        <button class="btn btn-blue" style="flex:1" onclick="closeSheet(); setTimeout(() => showToast('Downloaded to your device'), 200)">Download</button>
+      </div>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+// ============================================
+// PRACTICE FLOW (Student)
+// ============================================
+const practiceQuestions = [
+  {
+    q: 'In a triangle, if two sides measure 5 cm and 12 cm, the third side must be less than:',
+    options: ['7 cm', '17 cm', '12 cm', '5 cm'],
+    correct: 1,
+    explain: 'By the triangle inequality, the third side must be less than the sum of the other two: 5 + 12 = 17 cm.',
+  },
+  {
+    q: 'The sum of interior angles of any triangle is:',
+    options: ['90°', '180°', '270°', '360°'],
+    correct: 1,
+    explain: 'In Euclidean geometry, the angles of a triangle always add up to 180°.',
+  },
+  {
+    q: 'Which type of triangle has all three sides equal?',
+    options: ['Isosceles', 'Scalene', 'Equilateral', 'Right-angled'],
+    correct: 2,
+    explain: 'Equilateral triangles have all three sides equal and all three angles equal to 60°.',
+  },
+  {
+    q: 'In a right triangle, the side opposite the right angle is called:',
+    options: ['Base', 'Perpendicular', 'Hypotenuse', 'Median'],
+    correct: 2,
+    explain: 'The hypotenuse is opposite the right angle and is always the longest side of a right triangle.',
+  },
+  {
+    q: 'If two angles of a triangle measure 45° and 65°, what is the third angle?',
+    options: ['60°', '70°', '80°', '90°'],
+    correct: 1,
+    explain: '180° − (45° + 65°) = 70°. The angles of a triangle always sum to 180°.',
+  },
+];
+
+function openPracticeFlow(topic) {
+  state.practice = {
+    topic,
+    questionIndex: 0,
+    selected: null,
+    answers: [],
+    completed: false,
+  };
+  renderPractice();
+}
+
+function renderPractice() {
+  const p = state.practice;
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+
+  if (p.completed) {
+    const correctCount = p.answers.filter(a => a.correct).length;
+    const score = Math.round((correctCount / practiceQuestions.length) * 100);
+    sheet.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-content" style="text-align:center; padding-top:32px">
+        <div style="width:90px; height:90px; border-radius:50%; background:${score >= 60 ? 'var(--green-soft)' : 'var(--amber-soft)'}; color:${score >= 60 ? 'var(--green)' : 'var(--amber)'}; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-family:'Fraunces',serif; font-style:italic; font-weight:600; font-size:34px; letter-spacing:-0.02em">
+          ${score}%
+        </div>
+        <div style="font-size:22px; font-weight:700; letter-spacing:-0.02em">${score >= 80 ? 'Excellent work!' : score >= 60 ? 'Good effort!' : 'Keep practicing'}</div>
+        <div style="font-size:14px; color:var(--text-2); margin-top:8px">You got ${correctCount} of ${practiceQuestions.length} questions right</div>
+
+        <div class="card" style="margin-top:24px; text-align:left">
+          <div class="stat-label" style="margin-bottom:10px">Quick review</div>
+          ${p.answers.map((a, i) => `
+            <div style="display:flex; align-items:center; gap:10px; padding:8px 0; ${i < p.answers.length - 1 ? 'border-bottom:1px solid var(--border-soft)' : ''}">
+              <div style="width:24px; height:24px; border-radius:50%; background:${a.correct ? 'var(--green-soft)' : 'var(--rose-soft)'}; color:${a.correct ? 'var(--green)' : 'var(--rose)'}; display:flex; align-items:center; justify-content:center; flex-shrink:0">
+                ${a.correct ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'}
+              </div>
+              <div style="font-size:13px; flex:1; font-weight:500">Question ${i+1}</div>
+              <div style="font-size:11px; color:var(--text-2); font-weight:600">${a.correct ? 'Correct' : 'Try again'}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:24px">
+          <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Done</button>
+          <button class="btn btn-blue" style="flex:1" onclick="openPracticeFlow('${p.topic}')">Try again</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const q = practiceQuestions[p.questionIndex];
+  const progress = (p.questionIndex / practiceQuestions.length) * 100 + (p.selected !== null ? (1 / practiceQuestions.length) * 100 : 0);
+
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px">
+        <div>
+          <div class="sheet-sub" style="margin:0; text-transform:uppercase; letter-spacing:0.04em; font-weight:700; font-size:10px; color:var(--primary)">Practice · ${p.topic}</div>
+          <div class="sheet-title" style="font-size:15px; margin-top:4px">Question ${p.questionIndex + 1} of ${practiceQuestions.length}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+
+      <div class="progress-bar" style="margin-bottom:22px">
+        <div class="progress-fill green" style="width:${progress}%"></div>
+      </div>
+
+      <div style="font-size:16px; font-weight:600; line-height:1.5; margin-bottom:18px">${q.q}</div>
+
+      <div style="display:flex; flex-direction:column; gap:8px">
+        ${q.options.map((opt, i) => {
+          const isSelected = p.selected === i;
+          const showResult = p.selected !== null;
+          const isCorrect = i === q.correct;
+          let bg = 'var(--card)', border = 'var(--border)', circleBg = 'transparent', circleBorder = 'var(--text-3)', circleColor = 'var(--text-3)';
+          if (showResult) {
+            if (isCorrect) { bg = 'var(--green-soft)'; border = 'var(--green)'; circleBg = 'var(--green)'; circleBorder = 'var(--green)'; circleColor = 'white'; }
+            else if (isSelected) { bg = 'var(--rose-soft)'; border = 'var(--rose)'; circleBg = 'var(--rose)'; circleBorder = 'var(--rose)'; circleColor = 'white'; }
+          } else if (isSelected) {
+            bg = 'var(--primary-soft)'; border = 'var(--primary)'; circleBg = 'var(--primary)'; circleBorder = 'var(--primary)'; circleColor = 'white';
+          }
+          return `
+            <button onclick="selectPracticeOption(${i})" ${showResult ? 'disabled' : ''} style="background:${bg}; border:1.5px solid ${border}; padding:14px 16px; border-radius:14px; font-family:inherit; font-size:14px; font-weight:600; text-align:left; cursor:${showResult ? 'default' : 'pointer'}; display:flex; align-items:center; gap:12px; color:var(--text); width:100%">
+              <div style="width:26px; height:26px; border-radius:50%; border:1.5px solid ${circleBorder}; background:${circleBg}; color:${circleColor}; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0">
+                ${String.fromCharCode(65+i)}
+              </div>
+              <span style="flex:1">${opt}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      ${p.selected !== null ? `
+        <div class="card" style="margin-top:16px; background:${p.selected === q.correct ? 'var(--green-soft)' : 'var(--rose-soft)'}; border-color:${p.selected === q.correct ? 'var(--green)' : 'var(--rose)'}">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:${p.selected === q.correct ? 'var(--green)' : 'var(--rose)'}; margin-bottom:6px">${p.selected === q.correct ? '✓ Correct' : '✗ Not quite'}</div>
+          <div style="font-size:13px; line-height:1.5; color:var(--text)">${q.explain}</div>
+        </div>
+        <button class="btn btn-blue btn-block btn-lg" style="margin-top:14px" onclick="practiceNext()">${p.questionIndex === practiceQuestions.length - 1 ? 'See your results' : 'Next question'} ${ico.arrow}</button>
+      ` : ''}
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+function selectPracticeOption(i) {
+  if (state.practice.selected !== null) return;
+  state.practice.selected = i;
+  state.practice.answers.push({ correct: i === practiceQuestions[state.practice.questionIndex].correct });
+  renderPractice();
+}
+
+function practiceNext() {
+  if (state.practice.questionIndex === practiceQuestions.length - 1) {
+    state.practice.completed = true;
+  } else {
+    state.practice.questionIndex++;
+    state.practice.selected = null;
+  }
+  renderPractice();
+}
+
+// ============================================
+// NOTIFICATIONS
+// ============================================
+function openNotifications() {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  const items = state.role === 'teacher' ? [
+    { icon: ico.upload, color: 'green', title: 'Diya Patel submitted', sub: 'Quadratic Equations Practice', time: '2h ago', unread: true },
+    { icon: ico.upload, color: 'green', title: 'Vihaan Mehta submitted', sub: 'Quadratic Equations Practice', time: '4h ago', unread: true },
+    { icon: ico.target, color: 'rose', title: 'Class IX-A needs attention', sub: '14 students struggling with Quadratics', time: '6h ago', unread: true },
+    { icon: ico.cal, color: 'amber', title: 'Assignment due tomorrow', sub: 'Light & Reflection Worksheet', time: 'Yesterday', unread: false },
+    { icon: ico.check, color: 'blue', title: 'Essay grades published', sub: 'Climate Change & India · 38 students notified', time: '2d ago', unread: false },
+  ] : [
+    { icon: ico.cal, color: 'amber', title: 'Due tomorrow', sub: 'Quadratic Equations Practice — submit by 11:59 PM', time: '1h ago', unread: true },
+    { icon: ico.star, color: 'green', title: 'Essay graded: 87/100', sub: 'Great work on Climate Change & India', time: '5h ago', unread: true },
+    { icon: ico.flame, color: 'rose', title: '12-day streak!', sub: 'Submit something today to keep it going', time: 'Today', unread: true },
+    { icon: ico.zap, color: 'blue', title: 'Practice suggested', sub: 'Geometry · 5 questions, 10 min', time: 'Yesterday', unread: false },
+    { icon: ico.doc, color: 'gray', title: 'New assignment posted', sub: 'Light & Reflection Worksheet', time: '2d ago', unread: false },
+  ];
+  const colorMap = { green: 'var(--green)', rose: 'var(--rose)', amber: 'var(--amber)', blue: 'var(--primary)', purple: 'var(--purple)', gray: 'var(--text-2)' };
+  const bgMap = { green: 'var(--green-soft)', rose: 'var(--rose-soft)', amber: 'var(--amber-soft)', blue: 'var(--primary-soft)', purple: 'var(--purple-soft)', gray: '#F1F1EC' };
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <div>
+          <div class="sheet-title">Notifications</div>
+          <div class="sheet-sub">${items.filter(i => i.unread).length} unread</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+
+      <div style="margin-top:16px">
+        ${items.map(n => `
+          <div style="background:${n.unread ? 'var(--primary-tint)' : 'var(--card)'}; border:1px solid var(--border-soft); border-radius:14px; padding:14px; margin-bottom:8px; display:flex; gap:12px; align-items:flex-start; cursor:pointer" onclick="closeSheet()">
+            <div style="width:36px; height:36px; border-radius:10px; background:${bgMap[n.color]}; color:${colorMap[n.color]}; display:flex; align-items:center; justify-content:center; flex-shrink:0">${n.icon}</div>
+            <div style="flex:1; min-width:0">
+              <div style="display:flex; align-items:center; gap:6px">
+                <div style="font-size:13px; font-weight:700">${n.title}</div>
+                ${n.unread ? '<div style="width:6px; height:6px; border-radius:50%; background:var(--primary); flex-shrink:0"></div>' : ''}
+              </div>
+              <div style="font-size:12px; color:var(--text-2); margin-top:2px; line-height:1.4">${n.sub}</div>
+              <div style="font-size:11px; color:var(--text-3); margin-top:4px; font-weight:600">${n.time}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <button class="btn btn-ghost btn-block" style="margin-top:10px" onclick="closeSheet(); setTimeout(() => showToast('All marked as read'), 200)">Mark all as read</button>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+// ============================================
+// SEARCH
+// ============================================
+function openSearch() {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  const recent = state.role === 'teacher'
+    ? ['Quadratic Equations', 'Diya Patel', 'Class IX-A', 'Pending submissions']
+    : ['Geometry practice', 'Essay submission', 'My grades', 'Light worksheet'];
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; gap:10px; align-items:center; background:var(--card); border:1.5px solid var(--primary); border-radius:14px; padding:12px 14px">
+        <div style="color:var(--text-3)">${ico.search}</div>
+        <input class="form-input" autofocus placeholder="Search assignments, topics, students..." style="border:none; padding:0; flex:1; background:transparent" id="searchBox" oninput="renderSearchResults(this.value)">
+        <button onclick="closeSheet()" style="background:transparent; border:none; cursor:pointer; color:var(--text-2); font-weight:600; font-family:inherit; font-size:13px">Cancel</button>
+      </div>
+      <div id="searchResults" style="margin-top:20px">
+        <div class="stat-label" style="margin-bottom:12px">Recent searches</div>
+        ${recent.map(r => `
+          <div style="display:flex; align-items:center; gap:10px; padding:12px 4px; border-bottom:1px solid var(--border-soft); cursor:pointer" onclick="document.getElementById('searchBox').value='${r}'; renderSearchResults('${r}')">
+            <div style="color:var(--text-3)">${ico.search}</div>
+            <div style="font-size:13px; flex:1; font-weight:500">${r}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+function renderSearchResults(query) {
+  const results = document.getElementById('searchResults');
+  if (!query.trim()) {
+    results.innerHTML = `<div class="stat-label" style="margin-bottom:10px">Start typing to search</div>`;
+    return;
+  }
+  const q = query.toLowerCase();
+  const assnMatches = assignments.filter(a => a.title.toLowerCase().includes(q) || a.subject.toLowerCase().includes(q));
+  const topicMatches = state.role === 'teacher' ? weakTopics.filter(t => t.topic.toLowerCase().includes(q) || t.subject.toLowerCase().includes(q)) : [];
+  const total = assnMatches.length + topicMatches.length;
+  results.innerHTML = `
+    <div class="stat-label" style="margin-bottom:10px">${total} result${total !== 1 ? 's' : ''}</div>
+    ${assnMatches.length > 0 ? `<div style="font-size:11px; font-weight:700; color:var(--text-2); margin-bottom:8px">ASSIGNMENTS</div>${assnMatches.map(a => `
+      <div class="assn-card" onclick="closeSheet(); openAssignmentDetail(${a.id})">
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px">
+          <span class="badge ${a.subjectColor}">${a.subject}</span>
+        </div>
+        <div class="assn-title">${a.title}</div>
+      </div>
+    `).join('')}` : ''}
+    ${topicMatches.length > 0 ? `<div style="font-size:11px; font-weight:700; color:var(--text-2); margin:14px 0 8px">WEAK TOPICS</div>${topicMatches.map(t => `
+      <div class="assn-card" onclick="closeSheet(); openTopicDrill(${t.id})">
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px">
+          <span class="badge ${t.subjectColor}">${t.subject}</span>
+        </div>
+        <div class="assn-title">${t.topic}</div>
+      </div>
+    `).join('')}` : ''}
+    ${total === 0 ? '<div class="empty">Nothing matches that yet.</div>' : ''}
+  `;
+}
+
+// ============================================
+// CALENDAR / DATE FILTER
+// ============================================
+function openCalendar() {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px">
+        <div>
+          <div class="sheet-title">Filter by date</div>
+          <div class="sheet-sub">Pick a range to view insights</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px">
+        ${[
+          { label: 'This week', selected: true },
+          { label: 'Last 7 days' },
+          { label: 'This month' },
+          { label: 'Last 30 days' },
+          { label: 'This term' },
+        ].map(r => `
+          <button class="card" style="text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-family:inherit; font-size:14px; font-weight:600; border:1px solid ${r.selected ? 'var(--primary)' : 'var(--border-soft)'}; ${r.selected ? 'background:var(--primary-tint)' : ''}" onclick="closeSheet(); setTimeout(() => showToast('Showing: ${r.label}'), 200)">
+            <span>${r.label}</span>
+            ${r.selected ? `<span style="color:var(--primary)">${ico.check}</span>` : ''}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="section-title" style="margin-top:18px"><h3>Custom range</h3></div>
+      <div class="form-row">
+        <div>
+          <label class="form-label">From</label>
+          <input class="form-input" type="date" value="2026-04-01">
+        </div>
+        <div>
+          <label class="form-label">To</label>
+          <input class="form-input" type="date" value="2026-04-16">
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" style="margin-top:18px" onclick="closeSheet(); setTimeout(() => showToast('Custom range applied'), 200)">${ico.check} Apply</button>
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+// ============================================
+// PROFILE SUB-PAGES (settings, notifications, privacy, help)
+// ============================================
+function openProfileMenu(menu) {
+  const sheet = document.getElementById('sheet');
+  const backdrop = document.getElementById('backdrop');
+  let title = '', sub = '', body = '';
+
+  if (menu === 'settings') {
+    title = 'Account settings';
+    sub = 'Manage your profile and preferences';
+    body = `
+      <div class="form-group">
+        <label class="form-label">Full name</label>
+        <input class="form-input" value="${state.role === 'teacher' ? 'Priya Sharma' : 'Aarav Verma'}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" value="${state.role === 'teacher' ? 'priya.sharma@dpsrkp.edu.in' : 'aarav.verma@dpsrkp.edu.in'}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-input" type="tel" value="+91 98765 ${state.role === 'teacher' ? '43210' : '12345'}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">${state.role === 'teacher' ? 'School' : 'Class'}</label>
+        <input class="form-input" value="${state.role === 'teacher' ? 'Delhi Public School, R.K. Puram' : 'Class IX-A · Section A'}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Language</label>
+        <select class="form-input"><option>English</option><option>हिन्दी (Hindi)</option><option>தமிழ் (Tamil)</option></select>
+      </div>
+
+      <div class="form-group" style="display:flex; gap:8px">
+        <button class="btn btn-ghost" style="flex:1" onclick="closeSheet()">Cancel</button>
+        <button class="btn btn-primary" style="flex:2" onclick="closeSheet(); setTimeout(() => showToast('Settings saved'), 200)">${ico.check} Save changes</button>
+      </div>
+    `;
+  } else if (menu === 'notifications') {
+    title = 'Notifications';
+    sub = 'Choose what you want to hear about';
+    const prefs = state.role === 'teacher' ? [
+      { label: 'New submissions', desc: 'When students submit their work', on: true },
+      { label: 'Class insights alerts', desc: 'When weak topics are detected', on: true },
+      { label: 'Assignment reminders', desc: '24 hours before due date', on: true },
+      { label: 'Weekly summary', desc: 'Class performance digest every Monday', on: false },
+      { label: 'Marketing emails', desc: 'Product updates and tips', on: false },
+    ] : [
+      { label: 'Assignment reminders', desc: '24 hours before due date', on: true },
+      { label: 'Grades published', desc: 'When teacher grades your work', on: true },
+      { label: 'Streak reminders', desc: "Don't lose your streak", on: true },
+      { label: 'New assignments', desc: 'When teacher posts homework', on: true },
+      { label: 'Practice suggestions', desc: 'Personalized weekly recommendations', on: false },
+    ];
+    body = `
+      <div style="margin-top:18px">
+        ${prefs.map((p, i) => `
+          <div style="background:var(--card); border:1px solid var(--border-soft); border-radius:14px; padding:14px 16px; margin-bottom:8px; display:flex; align-items:center; gap:14px">
+            <div style="flex:1">
+              <div style="font-size:13px; font-weight:700">${p.label}</div>
+              <div style="font-size:11px; color:var(--text-2); margin-top:2px">${p.desc}</div>
+            </div>
+            <button onclick="toggleSwitch(this)" data-on="${p.on}" style="width:42px; height:24px; border-radius:999px; background:${p.on ? 'var(--green)' : '#D1D5DB'}; border:none; cursor:pointer; padding:2px; transition:background 0.2s; flex-shrink:0; position:relative">
+              <div style="width:20px; height:20px; border-radius:50%; background:white; transform:${p.on ? 'translateX(18px)' : 'translateX(0)'}; transition:transform 0.2s; box-shadow:0 1px 3px rgba(0,0,0,0.2)"></div>
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (menu === 'privacy') {
+    title = 'Privacy & security';
+    sub = 'Control your data and account safety';
+    const items = [
+      { icon: ico.lock, label: 'Change password', desc: 'Last changed 3 months ago' },
+      { icon: ico.user, label: 'Two-factor authentication', desc: 'Off · recommended for teachers' },
+      { icon: ico.doc, label: 'Download my data', desc: 'Export all your work and scores' },
+      { icon: ico.gear, label: 'Connected devices', desc: '2 devices currently signed in' },
+      { icon: ico.x, label: 'Delete account', desc: 'Permanent · cannot be undone', danger: true },
+    ];
+    body = `
+      <div style="margin-top:18px">
+        ${items.map(item => `
+          <div class="menu-item" style="margin-top:8px" onclick="closeSheet(); setTimeout(() => showToast('${item.label}'), 200)">
+            <div class="menu-icon" style="${item.danger ? 'background:var(--rose-soft); color:var(--rose)' : ''}">${item.icon}</div>
+            <div style="flex:1">
+              <div class="menu-label" style="${item.danger ? 'color:var(--rose)' : ''}; font-size:13px">${item.label}</div>
+              <div style="font-size:11px; color:var(--text-2); margin-top:1px; font-weight:500">${item.desc}</div>
+            </div>
+            <div style="color:var(--text-3)">${ico.chevron}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (menu === 'help') {
+    title = 'Help & support';
+    sub = 'Common questions and ways to reach us';
+    const faqs = state.role === 'teacher' ? [
+      { q: 'How do I create my first assignment?', a: 'Tap the + button on Home or Assignments. Add a title, subject, due date, and any files. Hit "Create assignment".' },
+      { q: 'Where do I see student submissions?', a: 'Open any assignment from the Assignments tab. You\'ll see the full submissions list with names, status, and scores.' },
+      { q: 'What is the Weak Topic Analysis?', a: 'It identifies topics where the class is struggling and tells you why. You can assign practice or create a quiz directly from there.' },
+      { q: 'Can I bulk grade submissions?', a: 'Yes — open an assignment and use the swipe gestures to grade quickly. AI-suggested scores are coming soon.' },
+    ] : [
+      { q: 'How do I submit my homework?', a: 'Open an assignment, tap "Submit work", attach your files, and tap submit. You can attach photos, PDFs or docs.' },
+      { q: 'What does the streak mean?', a: 'Your streak is the number of consecutive days you\'ve submitted at least one assignment. Don\'t break it!' },
+      { q: 'How are my insights calculated?', a: 'We analyze your scores across topics to identify strengths and focus areas. Insights update weekly.' },
+      { q: 'Can I see my class rank?', a: 'Yes — your rank is shown on the Insights tab. It updates after each graded assignment.' },
+    ];
+    body = `
+      <div class="section-title" style="margin-top:18px"><h3>Frequently asked</h3></div>
+      ${faqs.map(f => `
+        <div class="card" style="margin-bottom:8px">
+          <div style="font-size:13px; font-weight:700; line-height:1.4">${f.q}</div>
+          <div style="font-size:12px; color:var(--text-2); margin-top:6px; line-height:1.5">${f.a}</div>
+        </div>
+      `).join('')}
+
+      <div class="section-title" style="margin-top:18px"><h3>Contact us</h3></div>
+      <div class="menu-item" onclick="closeSheet(); setTimeout(() => showToast('Opening chat with support...'), 200)">
+        <div class="menu-icon">${ico.help}</div>
+        <div style="flex:1">
+          <div class="menu-label">Chat with support</div>
+          <div style="font-size:11px; color:var(--text-2); font-weight:500">Avg response 5 min</div>
+        </div>
+        <div style="color:var(--text-3)">${ico.chevron}</div>
+      </div>
+      <div class="menu-item" onclick="closeSheet(); setTimeout(() => showToast('Opening email...'), 200)">
+        <div class="menu-icon">${ico.bell}</div>
+        <div style="flex:1">
+          <div class="menu-label">Email us</div>
+          <div style="font-size:11px; color:var(--text-2); font-weight:500">support@scholr.in</div>
+        </div>
+        <div style="color:var(--text-3)">${ico.chevron}</div>
+      </div>
+    `;
+  }
+
+  sheet.innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-content">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+        <div style="flex:1">
+          <div class="sheet-title">${title}</div>
+          <div class="sheet-sub">${sub}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ico.x}</button>
+      </div>
+      ${body}
+    </div>
+  `;
+  sheet.classList.add('open');
+  backdrop.classList.add('open');
+}
+
+function toggleSwitch(btn) {
+  const isOn = btn.dataset.on === 'true';
+  btn.dataset.on = !isOn;
+  btn.style.background = !isOn ? 'var(--green)' : '#D1D5DB';
+  btn.querySelector('div').style.transform = !isOn ? 'translateX(18px)' : 'translateX(0)';
+}
+
+// ============================================
+// INIT
+// ============================================
+render();
+</script>
+</body>
+</html>
